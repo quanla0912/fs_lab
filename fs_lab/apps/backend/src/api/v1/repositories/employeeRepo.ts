@@ -11,12 +11,13 @@ export const employeeRepo = {
     findDepartmentByName(name: string) {
         return prisma.department.findUnique({ where: { name } });
     },
-    createEmployee(departmentId: number, employee: Employee) {
+    createEmployee(departmentId: number, employee: Employee, userId: string) {
         return prisma.employee.create({
             data: {
                 firstName: employee.firstName,
                 lastName: employee.lastName,
                 departmentId,
+                createdById: userId,
             },
         });
     },

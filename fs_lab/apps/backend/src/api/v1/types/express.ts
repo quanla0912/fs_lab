@@ -5,3 +5,11 @@ export type MiddlewareFunction = (
     res: Response,
     next: NextFunction
 ) => void;
+
+declare global {
+    namespace Express {
+        interface Request {
+            userId?: string | null;
+        }
+    }
+}

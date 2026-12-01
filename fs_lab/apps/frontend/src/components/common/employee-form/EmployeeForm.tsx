@@ -1,33 +1,9 @@
-import type { FormEvent } from "react";
 import type { EmployeeFormProps } from "../../../types/employee";
-import useFormInput from "../../../hooks/useFormInput";
-import employeeService from "../../../services/employeeService";
+import useEmployeeForm from "../../../hooks/useEmployeeForm";
 
 export function EmployeeForm({ departmentNames, onEmployeeAdded }: EmployeeFormProps) {
-    const firstName = useFormInput();
-    const lastName = useFormInput();
-    const department = useFormInput(departmentNames[0] ?? "");
-
-    async function handleSubmit(event: FormEvent) {
-        event.preventDefault();
-
-        const error = employeeService.validateFirstName(firstName.value);
-        firstName.setError(error);
-        if (error) {
-            return;
-        }
-
-        const employee = {
-            firstName: firstName.value.trim(),
-            lastName: lastName.value.trim() || undefined,
-        };
-        try {
-            await employeeService.createEmployee(department.value, employee);
-            onEmployeeAdded(employee);
-        } catch (error) {
-            firstName.setError(error instanceof Error ? error.message : "Failed to create employee");
-        }
-    }
+    // form state and submit logic (incl. sending the session token) live in the hook
+    const { firstName, lastName, department, handleSubmit } = useEmployeeForm(departmentNames, onEmployeeAdded);
 
     return(
         <section className="employee-form">

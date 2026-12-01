@@ -10,13 +10,15 @@ export const organizationRepo = {
             where: { role: { equals: roleName.trim(), mode: "insensitive" } },
         });
     },
-    createRole(role: Role) {
-        return prisma.role.create({ data: role });
+    // userId: the Clerk id of the logged-in user creating this role
+    createRole(role: Role, userId: string) {
+        return prisma.role.create({ data: { ...role, createdById: userId } });
     },
-    updateRole(roleName: string, updatedRole: Role) {
+    // userId: the logged-in user filling this vacant role
+    updateRole(roleName: string, updatedRole: Role, userId: string) {
         return prisma.role.update({
             where: { role: roleName },
-            data: updatedRole,
+            data: { ...updatedRole, createdById: userId },
         });
     },
 };

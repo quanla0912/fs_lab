@@ -34,19 +34,27 @@ model Department {
 model Employee {
   // id property, as the identifier, with a default value that autoincrements
   id  Int @id @default(autoincrement())
-
-  // title, definition, and isFavourite properties
   firstName String 
   lastName String?
   departmentId Int
   department Department @relation(fields: [departmentId], references: [id])
+  createdById String?
+  createdBy   User?   @relation(fields: [createdById], references: [id])
 }
 
 model Role {
   id  Int @id @default(autoincrement())
-
   role String @unique
   firstName String
   lastName String?
   pronouns String?
+  createdById String?
+  createdBy   User?   @relation(fields: [createdById], references: [id])
+}
+
+model User {
+  // id comes from Clerk (e.g. "user_2abc..."), so it is a String with no default
+  id        String @id
+  employees Employee[]
+  roles     Role[]
 }

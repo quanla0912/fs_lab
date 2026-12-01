@@ -49,6 +49,25 @@ body {
   font-size: 0.925rem;
 }
 
+.site-header_auth {
+  margin-left: auto;
+}
+
+.site-header_signin {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-header_signin:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .site-nav {
   display: flex;
   gap: 0.5rem;

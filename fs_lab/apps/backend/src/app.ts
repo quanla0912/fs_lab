@@ -2,6 +2,7 @@ import express, {Express} from "express";
 import morgan from "morgan";
 import cors from "cors";
 import dotenv from "dotenv";
+import { clerkMiddleware } from "@clerk/express";
 
 import corsOptions from "./config/cors"
 import employeeRoutes from "./api/v1/routes/employeeRoutes";
@@ -23,6 +24,8 @@ app.use(express.json());
 // This will refuse requests from origins that do not fulfill corsOptions requirements
 // see https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 app.use(cors(corsOptions));
+
+app.use(clerkMiddleware());
 
 // invoke swagger middleware for serving docs in /api-docs
 // listen for requests on root and send simple text response

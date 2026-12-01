@@ -6,13 +6,15 @@
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "build": "prisma generate && tsc",
-    "vercel-build": "npm run build"
+    "vercel-build": "prisma migrate deploy && npm run build",
+    "postinstall": "prisma generate"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@clerk/express": "^2.1.100",
     "@prisma/client": "6.19.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
