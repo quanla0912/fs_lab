@@ -11,8 +11,9 @@ validateFirstName(firstName: string): string {
 validateRole(roleName: string): string {
     return roleName.trim() === "" ? "Role is required" : "";
     },
-createRole(role: Role): Promise<void> {
-    return organizationRepo.createRole(role);
+// sessionToken comes from useAuth().getToken() in the useOrganizationForm hook
+createRole(role: Role, sessionToken: string): Promise<void> {
+    return organizationRepo.createRole(role, sessionToken);
     },
 }
 

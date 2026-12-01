@@ -8,10 +8,11 @@ export const organizationService = {
         return organizationRepo.getRoles();
     },
 
-    async createRole(role: Role) {
+    // userId: the logged-in user creating the role (from the findOrCreateUser middleware)
+    async createRole(role: Role, userId: string) {
         const existing = await organizationRepo.findRoleByName(role.role);
         if (!existing) {
-            return organizationRepo.createRole(role);
+            return organizationRepo.createRole(role, userId);
         }
         if (existing.firstName.trim() !== "") {
             const fullName = [existing.firstName, existing.lastName].filter(Boolean).join(" ");
@@ -21,7 +22,8 @@ export const organizationService = {
                 HTTP_STATUS.CONFLICT
             );
         }
-        return organizationRepo.updateRole(existing.role, { ...role, role: existing.role });
+        // role exists but is vacant: fill it, and record who filled it
+        return organizationRepo.updateRole(existing.role, { ...role, role: existing.role }, userId);
     },
 };
 

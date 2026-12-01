@@ -8,7 +8,8 @@ export const employeeService = {
         return employeeRepo.getDepartments();
     },
 
-    async createEmployee(departmentName: string, employee: Employee) {
+    // userId: the logged-in user creating the employee (from the findOrCreateUser middleware)
+    async createEmployee(departmentName: string, employee: Employee, userId: string) {
         const department = await employeeRepo.findDepartmentByName(departmentName);
 
         if (!department) {
@@ -19,7 +20,7 @@ export const employeeService = {
             );
         }
 
-        return employeeRepo.createEmployee(department.id, employee);
+        return employeeRepo.createEmployee(department.id, employee, userId);
     },
 };
 

@@ -3,6 +3,7 @@ import OrganizationList from "../common/organization-list/OrganizationList";
 import OrganizationForm from "../common/organization-form/OrganizationForm";
 import organizationService from "../../services/organizationService";
 import type { Role } from "../../types/organization";
+import { Show } from "@clerk/react";
 
 export function OrganizationPage() {
     const [roles, setRoles] = useState<Role[]>([]);
@@ -16,7 +17,9 @@ export function OrganizationPage() {
     return (
         <>
             <OrganizationList roles={roles} />
-            <OrganizationForm onRoleAdded={loadRoles} />
+            <Show when="signed-in">
+                <OrganizationForm onRoleAdded={loadRoles} />
+            </Show>
         </>
     );
 }

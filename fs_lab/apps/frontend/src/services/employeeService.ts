@@ -13,8 +13,9 @@ export const employeeService = {
         return "";
     },
 
-    createEmployee(departmentName: string, employee: Employee): Promise<void> {
-        return employeeRepo.createEmployee(departmentName, employee);
+    // sessionToken comes from useAuth().getToken() in the useEmployeeForm hook
+    createEmployee(departmentName: string, employee: Employee, sessionToken: string): Promise<void> {
+        return employeeRepo.createEmployee(departmentName, employee, sessionToken);
     },
 }
 

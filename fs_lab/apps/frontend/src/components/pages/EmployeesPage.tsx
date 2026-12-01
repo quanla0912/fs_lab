@@ -3,6 +3,7 @@ import EmployeeList from "../common/employee-list/EmployeeList";
 import EmployeeForm from "../common/employee-form/EmployeeForm";
 import employeeService from "../../services/employeeService";
 import type { Department } from "../../types/employee";
+import { Show } from "@clerk/react";
 
 export function EmployeesPage() {
     const [departments, setDepartments] = useState<Department[]>([]);
@@ -15,13 +16,18 @@ export function EmployeesPage() {
 
     return (
         <>
+            {/* everyone can see the list */}
             <EmployeeList departments={departments} />
-            {departments.length > 0 && (
-                <EmployeeForm
-                    departmentNames={departments.map((department) => department.name)}
-                    onEmployeeAdded={loadDepartments}
-                />
-            )}
+
+            {/* only logged-in users can see the add employee form */}
+            <Show when="signed-in">
+                {departments.length > 0 && (
+                    <EmployeeForm
+                        departmentNames={departments.map((department) => department.name)}
+                        onEmployeeAdded={loadDepartments}
+                    />
+                )}
+            </Show>
         </>
     );
 }
