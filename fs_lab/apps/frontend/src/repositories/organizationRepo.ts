@@ -12,13 +12,11 @@ export const organizationRepo = {
         return json.data;
     },
 
-    // sessionToken: the logged-in user's Clerk token, sent so the backend can identify the user
     async createRole(role: Role, sessionToken: string): Promise<void> {
         const res = await fetch(`${BASE_URL}/roles`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                // "Bearer <token>" is the standard format; clerkMiddleware on the backend reads it
                 Authorization: `Bearer ${sessionToken}`,
             },
             body: JSON.stringify(role),
