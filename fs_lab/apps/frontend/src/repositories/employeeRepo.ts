@@ -1,4 +1,5 @@
 import type { Department, Employee } from "../types/employee";
+import readApiError from "./readApiError";
 
 type ApiResponse<T> = { status: string; data: T; message?: string };
 
@@ -23,6 +24,32 @@ export const employeeRepo = {
         });
         if (res.status === 401) throw new Error("You must be logged in to add an employee");
         if (!res.ok) throw new Error("Failed to create employee");
+    },
+
+    // admin only: the backend responds 403 if the user is not an org admin
+    async updateEmployee(id: number, departmentName: string, employee: Employee, sessionToken: string): Promise<void> {
+        const res = await fetch(`${BASE_URL}/employees/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${sessionToken}`,
+            },
+            body: JSON.stringify({
+                department: departmentName,
+                firstName: employee.firstName,
+                lastName: employee.lastName ?? "",
+            }),
+        });
+        if (!res.ok) throw await readApiError(res, "Failed to update employee");
+    },
+
+    // admin only: the backend responds 403 if the user is not an org admin
+    async deleteEmployee(id: number, sessionToken: string): Promise<void> {
+        const res = await fetch(`${BASE_URL}/employees/${id}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${sessionToken}` },
+        });
+        if (!res.ok) throw await readApiError(res, "Failed to delete employee");
     },
 };
 

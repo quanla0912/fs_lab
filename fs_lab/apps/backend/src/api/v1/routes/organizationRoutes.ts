@@ -2,7 +2,9 @@ import { Router } from "express";
 import organizationController from "../controllers/organizationController";
 import { validateRequest } from "../middleware/validate";
 import { findOrCreateUser } from "../middleware/findOrCreateUser";
-import { createRoleSchema } from "../validation/organizationSchemas";
+import { requireAdmin } from "../middleware/requireAdmin";
+import { createRoleSchema, updateRoleSchema } from "../validation/organizationSchemas";
+import { idParamSchema } from "../validation/commonSchemas";
 
 const router = Router();
 
@@ -15,6 +17,23 @@ router.post(
     findOrCreateUser,
     validateRequest({ body: createRoleSchema }),
     organizationController.createRole
+);
+
+// admin only: findOrCreateUser -> 401 if logged out, requireAdmin -> 403 if not an admin
+router.put(
+    "/roles/:id",
+    findOrCreateUser,
+    requireAdmin,
+    validateRequest({ params: idParamSchema, body: updateRoleSchema }),
+    organizationController.updateRole
+);
+
+router.delete(
+    "/roles/:id",
+    findOrCreateUser,
+    requireAdmin,
+    validateRequest({ params: idParamSchema }),
+    organizationController.deleteRole
 );
 
 export default router;

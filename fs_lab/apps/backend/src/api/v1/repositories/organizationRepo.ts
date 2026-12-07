@@ -21,6 +21,25 @@ export const organizationRepo = {
             data: { ...updatedRole, createdById: userId },
         });
     },
+    findRoleById(id: number) {
+        return prisma.role.findUnique({ where: { id } });
+    },
+    // admin edit: replaces every field, keeps the original createdById
+    updateRoleById(id: number, role: Role) {
+        return prisma.role.update({
+            where: { id },
+            data: {
+                role: role.role,
+                firstName: role.firstName,
+                // null clears optional fields that were removed in the edit form
+                lastName: role.lastName ?? null,
+                pronouns: role.pronouns ?? null,
+            },
+        });
+    },
+    deleteRole(id: number) {
+        return prisma.role.delete({ where: { id } });
+    },
 };
 
 export default organizationRepo;

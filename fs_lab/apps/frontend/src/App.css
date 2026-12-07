@@ -51,6 +51,16 @@ body {
 
 .site-header_auth {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* white pill so the dark organization switcher text is readable on the blue header */
+.site-header_org {
+  padding: 0.1rem 0.25rem;
+  border-radius: 8px;
+  background: #ffffff;
 }
 
 .site-header_signin {
@@ -111,9 +121,25 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 1.5rem;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--bg);
+}
+
+/* the inline edit form takes the whole row */
+.organization li.is-editing {
+  display: block;
+}
+
+.organization li .form-error {
+  flex-basis: 100%;
+}
+
+.organization_end {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
 }
 
 .organization li:last-child {
@@ -171,6 +197,70 @@ body {
 
 .directory li:last-child {
   border-bottom: none;
+}
+
+.list-item_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Edit / Delete buttons, only rendered for org admins */
+.admin-actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.4rem;
+}
+
+.admin-actions button,
+.edit-form_buttons button {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--brand-dark);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-actions button:hover,
+.edit-form_buttons button:hover {
+  background: var(--bg);
+}
+
+.admin-actions .admin-actions_delete {
+  border-color: #f0c4bf;
+  color: #c0392b;
+}
+
+.edit-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+}
+
+.edit-form .form-field {
+  font-size: 0.8rem;
+}
+
+.edit-form_buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.edit-form_buttons button[type="submit"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.edit-form_buttons button[type="submit"]:hover {
+  background: var(--brand-dark);
 }
 
 .employee-form,

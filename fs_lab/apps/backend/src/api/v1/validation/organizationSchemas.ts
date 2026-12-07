@@ -6,3 +6,6 @@ export const createRoleSchema = Joi.object({
     lastName: Joi.string().trim().empty(""),
     pronouns: Joi.string().trim().empty(""),
 });
+
+// PUT replaces the whole role, so it needs the same fields as create
+export const updateRoleSchema = createRoleSchema;
