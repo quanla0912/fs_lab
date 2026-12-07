@@ -16,8 +16,6 @@ export const employeeController = {
 
     async createEmployee(req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
-            // set by the findOrCreateUser middleware; the check is a safety net
-            // in case this controller is ever used on a route without that middleware
             if (!req.userId) {
                 throw new AuthenticationError("You must be logged in");
             }
@@ -25,6 +23,30 @@ export const employeeController = {
             const { department, ...employee } = req.body;
             const created = await employeeService.createEmployee(department, employee, req.userId);
             res.status(HTTP_STATUS.CREATED).json(successResponse(created));
+        } catch (error) {
+            next(error);
+        }
+    },
+
+    // admin only: requireAdmin runs before this on the route
+    async updateEmployee(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            // :id was validated as a positive integer by idParamSchema
+            const id = Number(req.params.id);
+            const { department, ...employee } = req.body;
+            const updated = await employeeService.updateEmployee(id, department, employee);
+            res.status(HTTP_STATUS.OK).json(successResponse(updated, "Employee updated"));
+        } catch (error) {
+            next(error);
+        }
+    },
+
+    // admin only: requireAdmin runs before this on the route
+    async deleteEmployee(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const id = Number(req.params.id);
+            const deleted = await employeeService.deleteEmployee(id);
+            res.status(HTTP_STATUS.OK).json(successResponse(deleted, "Employee deleted"));
         } catch (error) {
             next(error);
         }

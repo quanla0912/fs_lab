@@ -1,4 +1,4 @@
-import { Show, SignInButton, UserButton } from "@clerk/react";
+import { OrganizationSwitcher, Show, SignInButton, UserButton } from "@clerk/react";
 
 export function Header() {
     return (
@@ -21,6 +21,12 @@ export function Header() {
 
                 {/* only rendered when the user IS logged in */}
                 <Show when="signed-in">
+                    {/* picks the active organization; the user's role (Admin/Member) comes from it.
+                        hidePersonal: without an active organization the user has no role,
+                        so admins could not edit or delete */}
+                    <div className="site-header_org">
+                        <OrganizationSwitcher hidePersonal />
+                    </div>
                     {/* avatar button; clicking it shows "Manage account" and "Sign out" */}
                     <UserButton />
                 </Show>

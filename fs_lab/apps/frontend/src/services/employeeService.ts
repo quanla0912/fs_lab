@@ -12,10 +12,17 @@ export const employeeService = {
         }
         return "";
     },
-
-    // sessionToken comes from useAuth().getToken() in the useEmployeeForm hook
+    
     createEmployee(departmentName: string, employee: Employee, sessionToken: string): Promise<void> {
         return employeeRepo.createEmployee(departmentName, employee, sessionToken);
+    },
+
+    updateEmployee(id: number, departmentName: string, employee: Employee, sessionToken: string): Promise<void> {
+        return employeeRepo.updateEmployee(id, departmentName, employee, sessionToken);
+    },
+
+    deleteEmployee(id: number, sessionToken: string): Promise<void> {
+        return employeeRepo.deleteEmployee(id, sessionToken);
     },
 }
 

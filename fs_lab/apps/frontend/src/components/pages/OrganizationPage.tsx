@@ -16,7 +16,8 @@ export function OrganizationPage() {
 
     return (
         <>
-            <OrganizationList roles={roles} />
+            {/* everyone can see the list; only org admins see Edit/Delete */}
+            <OrganizationList roles={roles} onRoleChanged={loadRoles} />
             <Show when="signed-in">
                 <OrganizationForm onRoleAdded={loadRoles} />
             </Show>

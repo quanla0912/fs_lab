@@ -16,8 +16,8 @@ export function EmployeesPage() {
 
     return (
         <>
-            {/* everyone can see the list */}
-            <EmployeeList departments={departments} />
+            {/* everyone can see the list; only org admins see Edit/Delete */}
+            <EmployeeList departments={departments} onEmployeeChanged={loadDepartments} />
 
             {/* only logged-in users can see the add employee form */}
             <Show when="signed-in">

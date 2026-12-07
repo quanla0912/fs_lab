@@ -2,7 +2,9 @@ import { Router } from "express";
 import employeeController from "../controllers/employeeController";
 import { validateRequest } from "../middleware/validate";
 import { findOrCreateUser } from "../middleware/findOrCreateUser";
-import { createEmployeeSchema } from "../validation/employeeSchemas";
+import { requireAdmin } from "../middleware/requireAdmin";
+import { createEmployeeSchema, updateEmployeeSchema } from "../validation/employeeSchemas";
+import { idParamSchema } from "../validation/commonSchemas";
 
 const router = Router();
 
@@ -15,6 +17,23 @@ router.post(
     findOrCreateUser,
     validateRequest({ body: createEmployeeSchema }),
     employeeController.createEmployee
+);
+
+// admin only: findOrCreateUser -> 401 if logged out, requireAdmin -> 403 if not an admin
+router.put(
+    "/employees/:id",
+    findOrCreateUser,
+    requireAdmin,
+    validateRequest({ params: idParamSchema, body: updateEmployeeSchema }),
+    employeeController.updateEmployee
+);
+
+router.delete(
+    "/employees/:id",
+    findOrCreateUser,
+    requireAdmin,
+    validateRequest({ params: idParamSchema }),
+    employeeController.deleteEmployee
 );
 
 export default router;
